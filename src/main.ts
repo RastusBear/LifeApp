@@ -26,8 +26,9 @@ async function bootstrap() {
 
   app.enableCors({
     origin: '*', // allow all origins (for dev only!)
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
     credentials: false,
+    allowedHeaders: 'Content-Type, Authorization',
   });
 
   const document = SwaggerModule.createDocument(app, config);
